@@ -6,21 +6,24 @@ sidebar:
 ---
 
 import { Steps, Aside } from "@astrojs/starlight/components";
+import DownloadButtons from "../../../components/DownloadButtons.astro";
 
-LUCID for Windows comes as one installer file. You download it from the LUCID releases page on GitHub, the website where LUCID is published.
+LUCID for Windows comes as one installer file. Click the button to download the newest version.
+
+<DownloadButtons os="windows" />
 
 ## Which file to download
 
-Most people want **LucidAgent-Setup.exe**. The other files are for special cases.
+Most people want **LucidAgent-Setup.exe**, the big **Download for Windows** button above. The other files are for special cases.
 
 | File | Pick it when |
 | :-- | :-- |
 | `LucidAgent-Setup.exe` | You want the normal install. It adds LUCID to the Start menu and the desktop, and LUCID updates itself. |
 | `LucidAgent-portable.exe` | You want to run LUCID without installing it, for example from a folder you carry around. |
-| `LucidAgent-2.7.1-x64.msi` | Your IT team installs software for everyone on the computer. |
-| `LucidAgent-2.7.1-x64.appx` | Your IT team deploys apps as an MSIX package. |
+| `LucidAgent-2.8.1-x64.msi` | Your IT team installs software for everyone on the computer. |
+| `LucidAgent-2.8.1-x64.appx` | Your IT team deploys apps as an MSIX package. |
 
-The `.msi` and `.appx` names include the version number, so they change with each release. The pattern is `LucidAgent-<version>-x64.msi` and `LucidAgent-<version>-x64.appx`.
+The `.msi` and `.appx` names include the version number, so they change with each release. The pattern is `LucidAgent-<version>-x64.msi` and `LucidAgent-<version>-x64.appx`. Find them on the [releases page](https://github.com/mlcyclops/lucidagentide/releases/latest), under **Assets**.
 
 <Aside>
 LUCID for Windows is built for 64-bit (x64) computers. To check yours, open **Settings**, then **System**, then **About**, and look at **System type**.
@@ -30,9 +33,9 @@ LUCID for Windows is built for 64-bit (x64) computers. To check yours, open **Se
 
 <Steps>
 
-1. Open the latest release page: [github.com/mlcyclops/lucidagentide/releases/latest](https://github.com/mlcyclops/lucidagentide/releases/latest).
+1. Click **Download for Windows** at the top of this page. Your browser saves **LucidAgent-Setup.exe**, usually in your **Downloads** folder.
 
-2. Scroll down to **Assets** and click **LucidAgent-Setup.exe**. Your browser saves it, usually in your **Downloads** folder.
+2. Wait for the download to finish.
 
 3. Open the file you downloaded.
 
