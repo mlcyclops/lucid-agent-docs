@@ -1,0 +1,71 @@
+---
+// Big download buttons for one operating system, the same files the lucid-agents.com download section links.
+// Every button points at /releases/latest/download/<file>, so it always fetches the newest stable release; the
+// line underneath links the full releases list for other versions and formats.
+import { LATEST_VERSION, RELEASES_URL, latestDownload } from "./links.ts";
+
+type Os = "windows" | "mac" | "linux";
+interface Props { os: Os }
+
+interface Button { label: string; detail: string; file: string; primary?: boolean }
+
+const BUTTONS: Record<Os, Button[]> = {
+  windows: [
+    { label: "Download for Windows", detail: "Installer, LucidAgent-Setup.exe", file: "LucidAgent-Setup.exe", primary: true },
+    { label: "Portable version", detail: "No install, LucidAgent-portable.exe", file: "LucidAgent-portable.exe" },
+  ],
+  mac: [
+    { label: "Download for Apple silicon", detail: "M1 and newer, LucidAgent-mac-arm64.pkg", file: "LucidAgent-mac-arm64.pkg", primary: true },
+    { label: "Download for Intel Mac", detail: "LucidAgent-mac-x64.pkg", file: "LucidAgent-mac-x64.pkg", primary: true },
+  ],
+  linux: [
+    { label: "Download for Linux", detail: "AppImage, x64", file: "LucidAgent-x86_64.AppImage", primary: true },
+    { label: "Linux on ARM", detail: "AppImage, arm64", file: "LucidAgent-arm64.AppImage" },
+  ],
+};
+
+const OTHER: Record<Os, string> = {
+  windows: "the .msi and .appx packages for IT teams",
+  mac: "the .zip app bundles",
+  linux: "the .deb and .rpm packages",
+};
+
+const { os } = Astro.props;
+const buttons = BUTTONS[os];
+---
+
+<div class="dl not-content">
+  <p class="dl-version">Latest stable release: <b>v{LATEST_VERSION}</b></p>
+  <div class="dl-row">
+    {buttons.map((b) => (
+      <a class:list={["dl-btn", { primary: b.primary }]} href={latestDownload(b.file)}>
+        <span class="dl-label">{b.label}</span>
+        <span class="dl-detail">{b.detail}</span>
+      </a>
+    ))}
+  </div>
+  <p class="dl-more">
+    Need {OTHER[os]}, or an older version? <a href={RELEASES_URL}>See all releases</a>.
+  </p>
+</div>
+
+<style>
+  .dl { margin: 1.5rem 0 2rem; }
+  .dl-version { margin: 0 0 0.75rem; color: var(--dim); font-size: 0.9rem; }
+  .dl-version b { color: var(--hi); }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .dl-btn {
+    display: flex; flex-direction: column; justify-content: center; gap: 0.15rem;
+    min-width: 15rem; padding: 0.95rem 1.5rem; border-radius: 999px;
+    border: 1px solid var(--line-hi); background: var(--glass-2); color: var(--ink);
+    text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .dl-btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+  .dl-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .dl-btn.primary { background: var(--ink); color: var(--bg); border-color: transparent; }
+  .dl-label { font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+  .dl-detail { font-size: 0.8rem; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-more { margin: 0.85rem 0 0; color: var(--dim); font-size: 0.9rem; }
+  .dl-more a { color: var(--cyan); }
+  @media (max-width: 40rem) { .dl-btn { flex: 1 1 100%; min-width: 0; } }
+</style>

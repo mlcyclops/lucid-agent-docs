@@ -6,8 +6,11 @@ sidebar:
 ---
 
 import { Steps, Aside, Tabs, TabItem } from "@astrojs/starlight/components";
+import DownloadButtons from "../../../components/DownloadButtons.astro";
 
-LUCID for Linux comes as an AppImage, which runs on most Linux systems without installing, or as a package for Debian, Ubuntu, Fedora and similar systems.
+LUCID for Linux comes as an AppImage, which runs on most Linux systems without installing, or as a package for Debian, Ubuntu, Fedora and similar systems. Most people want the big **Download for Linux** button.
+
+<DownloadButtons os="linux" />
 
 ## Check your processor
 
@@ -26,8 +29,8 @@ uname -m
 | :-- | :-- |
 | `LucidAgent-x86_64.AppImage` | You want the simplest option on an x86_64 computer. It runs on most Linux systems. |
 | `LucidAgent-arm64.AppImage` | Your computer has an ARM processor. |
-| `lucidagentide-desktop_2.7.1_amd64.deb` | You use Debian, Ubuntu or another system that installs `.deb` packages. |
-| `lucidagentide-desktop-2.7.1.x86_64.rpm` | You use Fedora, Red Hat or another system that installs `.rpm` packages. |
+| `lucidagentide-desktop_2.8.1_amd64.deb` | You use Debian, Ubuntu or another system that installs `.deb` packages. |
+| `lucidagentide-desktop-2.8.1.x86_64.rpm` | You use Fedora, Red Hat or another system that installs `.rpm` packages. |
 
 The `.deb` and `.rpm` names include the version number, so they change with each release. The pattern is `lucidagentide-desktop_<version>_amd64.deb` and `lucidagentide-desktop-<version>.x86_64.rpm`.
 
@@ -38,9 +41,9 @@ The `.deb` and `.rpm` names include the version number, so they change with each
 
 <Steps>
 
-1. Open the latest release page: [github.com/mlcyclops/lucidagentide/releases/latest](https://github.com/mlcyclops/lucidagentide/releases/latest).
+1. Click **Download for Linux** at the top of this page, or **Linux on ARM** on an ARM computer.
 
-2. Scroll down to **Assets** and download **LucidAgent-x86_64.AppImage**, or **LucidAgent-arm64.AppImage** on an ARM computer.
+2. Wait for **LucidAgent-x86_64.AppImage** (or **LucidAgent-arm64.AppImage**) to finish downloading.
 
 3. Open a terminal in the folder where the file was saved, usually `~/Downloads`, and allow the file to run:
 
@@ -72,7 +75,7 @@ The `.deb` and `.rpm` names include the version number, so they change with each
 3. Open a terminal in the folder where the file was saved and install it. Replace the version with the one you downloaded:
 
    ```bash
-   sudo apt install ./lucidagentide-desktop_2.7.1_amd64.deb
+   sudo apt install ./lucidagentide-desktop_2.8.1_amd64.deb
    ```
 
 4. Open your applications menu and click **Lucid Agent**.
@@ -91,7 +94,7 @@ The `.deb` and `.rpm` names include the version number, so they change with each
 3. Open a terminal in the folder where the file was saved and install it. Replace the version with the one you downloaded:
 
    ```bash
-   sudo dnf install ./lucidagentide-desktop-2.7.1.x86_64.rpm
+   sudo dnf install ./lucidagentide-desktop-2.8.1.x86_64.rpm
    ```
 
 4. Open your applications menu and click **Lucid Agent**.
