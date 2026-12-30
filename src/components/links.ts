@@ -3,7 +3,7 @@ export const PLUGINS_URL = "https://lucid-agents.com/#plugins";
 
 /** The newest stable LUCID release. Bump it with each stable release; the download buttons always fetch the
  *  newest files anyway, this only labels them. */
-export const LATEST_VERSION = "2.8.3";
+export const LATEST_VERSION = "2.8.4";
 
 /** Every LUCID release, for other versions and formats. */
 export const RELEASES_URL = "https://github.com/mlcyclops/lucidagentide/releases";
